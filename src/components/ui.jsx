@@ -1,43 +1,21 @@
-import { useEffect, useRef, useState } from 'react'
+// Announces links that open a new tab to screen reader users.
+export function NewTabHint() {
+  return <span className="sr-only"> (opens in a new tab)</span>
+}
+
+export const externalProps = { target: '_blank', rel: 'noreferrer' }
 
 // Square arrow + text button.
 export function ArrowLink({ href, children, solid = false }) {
   const external = href.startsWith('http')
   return (
-    <a
-      className={`arrow-link${solid ? ' arrow-link--solid' : ''}`}
-      href={href}
-      {...(external && { target: '_blank', rel: 'noreferrer' })}
-    >
-      <span className="arrow-link__icon" aria-hidden="true">→</span>
-      <span className="arrow-link__text">{children}</span>
+    <a className={`arrow-link${solid ? ' arrow-link--solid' : ''}`} href={href} {...(external && externalProps)}>
+      <span className="arrow-link__icon" aria-hidden="true">{external ? '↗' : '→'}</span>
+      <span className="arrow-link__text">
+        {children}
+        {external && <NewTabHint />}
+      </span>
     </a>
-  )
-}
-
-// Fades content in the first time it scrolls into view.
-export function Reveal({ children, className = '' }) {
-  const ref = useRef(null)
-  const [shown, setShown] = useState(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShown(true)
-          observer.disconnect()
-        }
-      },
-      { rootMargin: '0px 0px -8% 0px' },
-    )
-    observer.observe(ref.current)
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <div ref={ref} className={`reveal${shown ? ' is-shown' : ''} ${className}`}>
-      {children}
-    </div>
   )
 }
 
@@ -47,7 +25,7 @@ export function Section({ id, label, tone = '', children }) {
     <section id={id} className={`section ${tone}`}>
       <div className="wrap section__grid">
         <p className="label">{label}</p>
-        <Reveal className="section__body">{children}</Reveal>
+        <div className="section__body">{children}</div>
       </div>
     </section>
   )

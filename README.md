@@ -12,7 +12,7 @@ npm run build    # production build in dist/
 
 ## Edit content
 
-All text, links and videos are in `src/content.js`.
+All text, links, videos and press items are in `src/content.js`.
 
 - **Email:** set `profile.email` to show it in the contact section.
 - **Photos:** add files to `public/gallery/` and list them in `gallery`. The section and its menu link appear automatically.
